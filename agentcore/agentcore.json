@@ -1,0 +1,65 @@
+{
+  "name": "MKProject",
+  "version": 2,
+  "managedBy": "CDK",
+  "runtimes": [],
+  "memories": [],
+  "knowledgeBases": [],
+  "credentials": [],
+  "evaluators": [],
+  "onlineEvalConfigs": [],
+  "agentCoreGateways": [
+    {
+      "name": "mk-tools",
+      "description": "Custom tools for MKMyAssitant",
+      "authorizerType": "AWS_IAM",
+      "protocolType": "MCP",
+      "enableSemanticSearch": false,
+      "targets": [
+        {
+          "name": "math",
+          "targetType": "lambda",
+          "toolDefinitions": [
+            {
+              "name": "add",
+              "description": "Add two numbers and return their sum.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "a": { "type": "number", "description": "First number" },
+                  "b": { "type": "number", "description": "Second number" }
+                },
+                "required": ["a", "b"]
+              },
+              "outputSchema": {
+                "type": "object",
+                "properties": {
+                  "result": { "type": "number", "description": "Sum of a and b" }
+                }
+              }
+            }
+          ],
+          "compute": {
+            "host": "Lambda",
+            "implementation": {
+              "language": "Python",
+              "path": "app/tools/add",
+              "handler": "handler.handler"
+            },
+            "pythonVersion": "PYTHON_3_12",
+            "timeout": 10,
+            "memorySize": 128
+          }
+        }
+      ]
+    }
+  ],
+  "policyEngines": [],
+  "configBundles": [],
+  "harnesses": [
+    {
+      "name": "MKMyAssitant",
+      "path": "app/MKMyAssitant"
+    }
+  ]
+}

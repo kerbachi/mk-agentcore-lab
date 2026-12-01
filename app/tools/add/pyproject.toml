@@ -1,0 +1,6 @@
+[project]
+name = "mk-add-tool"
+version = "0.1.0"
+description = "Addition tool Lambda for the MKProject AgentCore Gateway"
+requires-python = ">=3.12"
+dependencies = []
